@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajaia Healthcare UI - AI Translation Flow</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f8f9fa;
+  color: #1a1a1a;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid #e8eef2;
+}
+.blue-accent {
+  color: #1e5ba8;
+}
+.green-accent {
+  color: #10b981;
+}
+.screen-container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.device-frame {
+  background: #000;
+  border-radius: 30px;
+  padding: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  margin: 20px 0;
+}
+.screen {
+  background: white;
+  border-radius: 24px;
+  padding: 20px;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+.progress-bar {
+  width: 98%;
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-slate-50">
+
+<!-- INTER-PAGE NAVIGATION -->
+<div class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+    <a href="integrated_website.html" class="text-sm px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition">← Integrated View</a>
+    <div class="flex gap-2">
+      <a href="01_website_redesign.html" class="text-sm px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg font-semibold transition">Homepage</a>
+      <a href="02_healthcare_ui_flow.html" class="text-sm px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold">Healthcare UI</a>
+      <a href="03_linkedin_post_graphic.html" class="text-sm px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg font-semibold transition">LinkedIn Campaign</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="bg-white border-b border-blue-100 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-6">
+    <h1 class="text-3xl font-bold blue-accent">Ajaia Healthcare AI</h1>
+    <p class="text-gray-600 text-sm mt-1">Real-time Medical Translation Flow</p>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="max-w-7xl mx-auto px-6 py-12">
+  <div class="mb-12">
+    <h2 class="text-2xl font-bold mb-4">5-Screen Healthcare Translation UI</h2>
+    <p class="text-gray-600">Complete user journey for secure, HIPAA-compliant medical AI translation</p>
+  </div>
+
+  <!-- SCREEN 1: LOGIN -->
+  <div class="mb-16">
+    <h3 class="text-xl font-bold mb-4">Screen 1: Secure Hospital Login</h3>
+    <div class="device-frame">
+      <div class="screen">
+        <div class="flex-1">
+          <div class="text-center py-8">
+            <div class="w-12 h-12 bg-blue-500 rounded-full mx-auto mb-4"></div>
+            <h2 class="text-2xl font-bold mb-2">Ajaia Medical</h2>
+            <p class="text-gray-500 text-sm">Secure Healthcare AI</p>
+          </div>
+
+          <div class="space-y-4 mt-8">
+            <div>
+              <label class="block text-sm font-semibold blue-accent mb-2">Hospital/Clinic ID</label>
+              <input type="text" placeholder="Enter your hospital code" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-blue-500 outline-none">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold blue-accent mb-2">Doctor License #</label>
+              <input type="password" placeholder="••••••••" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-blue-500 outline-none">
+            </div>
+
+            <div class="flex items-center">
+              <input type="checkbox" id="hipaa-accept" class="mr-2">
+              <label for="hipaa-accept" class="text-sm text-gray-600">I accept terms & HIPAA compliance</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition">
+            Secure Login
+          </button>
+          <p class="text-center text-xs text-gray-500 mt-4">All data encrypted. HIPAA Level 3 Compliant</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: SESSION START -->
+  <div class="mb-16">
+    <h3 class="text-xl font-bold mb-4">Screen 2: Session Initialization</h3>
+    <div class="device-frame">
+      <div class="screen">
+        <div class="mb-6">
+          <h2 class="text-xl font-bold">Start New Session</h2>
+          <p class="text-gray-600 text-sm">Doctor-Patient Interaction</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold blue-accent mb-3">Select Language</label>
+            <div class="space-y-2">
+              <button class="w-full border-2 border-blue-500 bg-blue-50 text-left px-4 py-3 rounded-lg font-semibold blue-accent">
+                ✓ English
+              </button>
+              <button class="w-full border border-gray-300 text-left px-4 py-3 rounded-lg font-semibold text-gray-700 hover:bg-gray-50">
+                Spanish (Español)
+              </button>
+              <button class="w-full border border-gray-300 text-left px-4 py-3 rounded-lg font-semibold text-gray-700 hover:bg-gray-50">
+                Hindi (हिंदी)
+              </button>
+              <button class="w-full border border-gray-300 text-left px-4 py-3 rounded-lg font-semibold text-gray-700 hover:bg-gray-50">
+                Mandarin (中文)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold blue-accent mb-2">Microphone Setup</label>
+            <div class="border border-gray-300 rounded-lg p-4 text-center">
+              <div class="text-2xl mb-2">🎤</div>
+              <p class="text-sm font-semibold mb-2">Microphone Ready</p>
+              <p class="text-xs text-gray-600">Tap to test audio levels</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="w-full mt-8 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition">
+          Begin Translation Session
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: MAIN LIVE TRANSLATION -->
+  <div class="mb-16">
+    <h3 class="text-xl font-bold mb-4">Screen 3: Live Translation (MAIN SCREEN)</h3>
+    <div class="device-frame">
+      <div class="screen">
+        <div class="mb-4 flex justify-between items-center">
+          <h2 class="font-bold">Active Session</h2>
+          <span class="text-xs text-red-500 font-bold">● LIVE</span>
+        </div>
+
+        <!-- Doctor Speaking Section -->
+        <div class="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+          <p class="text-xs text-gray-600 mb-2 font-semibold blue-accent">DOCTOR SPEAKING</p>
+          
+          <!-- Waveform -->
+          <div class="flex items-center justify-center gap-1 my-4 h-12">
+            <div class="w-1 h-2 bg-blue-400 rounded-full"></div>
+            <div class="w-1 h-4 bg-blue-500 rounded-full"></div>
+            <div class="w-1 h-6 bg-blue-600 rounded-full"></div>
+            <div class="w-1 h-8 bg-blue-600 rounded-full"></div>
+            <div class="w-1 h-6 bg-blue-500 rounded-full"></div>
+            <div class="w-1 h-4 bg-blue-400 rounded-full"></div>
+            <div class="w-1 h-2 bg-blue-300 rounded-full"></div>
+          </div>
+
+          <p class="text-sm text-gray-800 italic mb-2">"The patient reports consistent pain in the left shoulder, especially when raising the arm..."</p>
+          
+          <div class="flex justify-between text-xs">
+            <span class="green-accent font-semibold">✓ Detected</span>
+            <span class="text-gray-600">2.4s</span>
+          </div>
+        </div>
+
+        <!-- Live Translation Output -->
+        <div class="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
+          <p class="text-xs text-gray-600 mb-2 font-semibold green-accent">PATIENT TRANSLATION</p>
+          <p class="text-sm text-gray-800 mb-2">"रोगी बाएं कंधे में लगातार दर्द की रिपोर्ट करता है, विशेष रूप से बाहु उठाने पर..."</p>
+          
+          <div class="flex justify-between items-center">
+            <div class="flex gap-2">
+              <span class="text-xs bg-blue-200 text-blue-800 px-2 py-1 rounded">Hindi</span>
+              <span class="text-xs bg-green-200 text-green-800 px-2 py-1 rounded">Auto-Detected</span>
+            </div>
+            <span class="text-xs text-gray-600">Confidence: 98%</span>
+          </div>
+        </div>
+
+        <!-- Confidence Indicator -->
+        <div class="mb-4 p-3 bg-gray-50 rounded-lg">
+          <p class="text-xs font-semibold text-gray-700 mb-2">TRANSLATION CONFIDENCE</p>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-green-500 h-2 rounded-full progress-bar"></div>
+          </div>
+          <p class="text-xs text-gray-600 mt-1">98% • Medical terminology verified</p>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="grid grid-cols-3 gap-2 mt-6">
+          <button class="p-3 bg-red-100 text-red-700 rounded-lg font-semibold hover:bg-red-200 transition">
+            Stop
+          </button>
+          <button class="p-3 bg-gray-100 text-gray-700 rounded-lg font-semibold hover:bg-gray-200 transition">
+            Pause
+          </button>
+          <button class="p-3 bg-blue-100 text-blue-700 rounded-lg font-semibold hover:bg-blue-200 transition">
+            Notes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: SUMMARY -->
+  <div class="mb-16">
+    <h3 class="text-xl font-bold mb-4">Screen 4: Session Summary</h3>
+    <div class="device-frame">
+      <div class="screen">
+        <div class="text-center mb-6 pt-4">
+          <div class="text-4xl mb-2">✓</div>
+          <h2 class="text-xl font-bold">Session Complete</h2>
+          <p class="text-gray-600 text-sm">12m 34s • 3 exchanges</p>
+        </div>
+
+        <div class="space-y-4 mb-6">
+          <div class="card p-4">
+            <h3 class="font-semibold blue-accent mb-2">Doctor Language</h3>
+            <p class="text-gray-700">English (US)</p>
+          </div>
+
+          <div class="card p-4">
+            <h3 class="font-semibold blue-accent mb-2">Patient Language</h3>
+            <p class="text-gray-700">Hindi</p>
+          </div>
+
+          <div class="card p-4">
+            <h3 class="font-semibold blue-accent mb-2">Avg. Confidence</h3>
+            <p class="text-gray-700 flex items-center gap-2">
+              97.5% <span class="text-green-500">●</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-2 mb-6">
+          <button class="w-full border-2 border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">
+            📥 Export Transcript (PDF)
+          </button>
+          <button class="w-full border-2 border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">
+            🔗 Send to EMR
+          </button>
+        </div>
+
+        <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+          Start New Session
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: HISTORY -->
+  <div class="mb-16">
+    <h3 class="text-xl font-bold mb-4">Screen 5: Session History</h3>
+    <div class="device-frame">
+      <div class="screen">
+        <h2 class="text-xl font-bold mb-4">Session History</h2>
+
+        <div class="space-y-3">
+          <div class="card p-4 border-l-4 border-green-500">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <p class="font-semibold text-gray-800">Appointment #1023</p>
+                <p class="text-xs text-gray-600">Today • 10:30 AM</p>
+              </div>
+              <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded font-semibold">✓ Complete</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">English → Hindi</span>
+              <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">12:34</span>
+            </div>
+          </div>
+
+          <div class="card p-4 border-l-4 border-green-500">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <p class="font-semibold text-gray-800">Appointment #1022</p>
+                <p class="text-xs text-gray-600">Yesterday • 2:15 PM</p>
+              </div>
+              <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded font-semibold">✓ Complete</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">English → Spanish</span>
+              <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">8:47</span>
+            </div>
+          </div>
+
+          <div class="card p-4 border-l-4 border-blue-500">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <p class="font-semibold text-gray-800">Appointment #1021</p>
+                <p class="text-xs text-gray-600">May 18 • 11:00 AM</p>
+              </div>
+              <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded font-semibold">► Archived</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">English → Mandarin</span>
+              <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">15:23</span>
+            </div>
+          </div>
+
+          <div class="card p-4 border-l-4 border-blue-500">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <p class="font-semibold text-gray-800">Appointment #1020</p>
+                <p class="text-xs text-gray-600">May 15 • 9:45 AM</p>
+              </div>
+              <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded font-semibold">► Archived</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">English → Hindi</span>
+              <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">7:12</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="w-full mt-6 border border-gray-300 py-2 rounded-lg text-gray-700 font-semibold hover:bg-gray-50 transition">
+          View All Sessions
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="border-t border-gray-200 mt-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6 py-8 text-center text-gray-600 text-sm">
+    <p>Ajaia Healthcare AI • HIPAA Compliant • SOC 2 Type II Certified</p>
+  </div>
+</div>
+
+</body>
+</html>

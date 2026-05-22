@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajaia AI - Complete Platform</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Inter', sans-serif;
+  background: #050507;
+  color: white;
+}
+
+.glass {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.section {
+  padding: 100px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.soft-glow {
+  background: radial-gradient(circle at top, rgba(99,102,241,0.25), transparent 60%);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  transition: all 0.3s ease;
+}
+
+.progress-bar {
+  width: 98%;
+}
+
+.tab-section {
+  display: none;
+}
+
+.tab-section.active {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tab-button {
+  padding: 12px 24px;
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 600;
+}
+
+.tab-button.active {
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  border-color: transparent;
+}
+
+.tab-button:hover:not(.active) {
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* Healthcare UI Styles */
+.device-frame {
+  background: #000;
+  border-radius: 30px;
+  padding: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  margin: 20px auto;
+}
+
+.screen {
+  background: white;
+  border-radius: 24px;
+  padding: 20px;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  color: #1a1a1a;
+}
+
+.blue-accent {
+  color: #1e5ba8;
+}
+
+.green-accent {
+  color: #10b981;
+}
+
+.screen input {
+  color: #1a1a1a;
+}
+
+.screen label {
+  color: #1a1a1a;
+}
+
+/* LinkedIn Graphic Styles */
+.graphic-preview {
+  background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 1.4;
+  margin: 20px auto;
+  max-width: 600px;
+  aspect-ratio: 1200/630;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.graphic-preview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.2), transparent);
+  pointer-events: none;
+}
+
+.graphic-content {
+  position: relative;
+  z-index: 10;
+}
+
+.headline-main {
+  font-size: 56px;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 30px;
+}
+
+.headline-accent {
+  color: #6366f1;
+}
+
+.graphic-preview-sm {
+  font-size: 36px;
+}
+
+.stat-container {
+  margin-bottom: 30px;
+}
+
+.stat-number {
+  font-size: 64px;
+  color: #f87171;
+  font-weight: bold;
+}
+
+.stat-label {
+  color: #bfdbfe;
+  font-size: 24px;
+  margin-top: 10px;
+}
+
+.stat-subtitle {
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+.solution-list {
+  text-align: left;
+  font-size: 28px;
+}
+
+.solution-item {
+  margin-bottom: 20px;
+  color: #6366f1;
+}
+
+.solution-footer {
+  font-size: 16px;
+  color: #d1d5db;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid #e8eef2;
+  color: #1a1a1a;
+}
+
+.copy-button {
+  background: #7c3aed;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.copy-button:hover {
+  background: #6d28d9;
+}
+
+.metric-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTER-PAGE NAVIGATION (STANDALONE FILES) -->
+<div class="bg-black border-b border-yellow-500/30">
+  <div class="max-w-7xl mx-auto px-6 py-2 text-center text-sm text-gray-400">
+    View standalone files: 
+    <a href="01_website_redesign.html" class="text-yellow-400 hover:text-yellow-300 mx-2">Homepage</a> • 
+    <a href="02_healthcare_ui_flow.html" class="text-yellow-400 hover:text-yellow-300 mx-2">Healthcare UI</a> • 
+    <a href="03_linkedin_post_graphic.html" class="text-yellow-400 hover:text-yellow-300 mx-2">LinkedIn Campaign</a>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="flex justify-between items-center px-10 py-6 border-b border-white/10 sticky top-11 z-50 bg-black/50 backdrop-blur">
+  <h1 class="font-bold text-2xl text-purple-400">Ajaia AI • Integrated Platform</h1>
+  <div class="flex gap-3">
+    <button class="tab-button active" onclick="showTab('homepage')">Homepage</button>
+    <button class="tab-button" onclick="showTab('healthcare')">Healthcare UI</button>
+    <button class="tab-button" onclick="showTab('linkedin')">LinkedIn Campaign</button>
+  </div>
+</div>
+
+<!-- ===== TAB 1: HOMEPAGE ===== -->
+<div id="homepage" class="tab-section active">
+
+  <!-- HERO SECTION -->
+  <div class="section grid md:grid-cols-2 gap-12 items-center soft-glow">
+    <div class="space-y-6">
+      <h1 class="text-6xl font-bold leading-tight">
+        AI Operations Built<br>
+        For Real Enterprise<br>
+        <span class="text-purple-400">Execution</span>
+      </h1>
+      
+      <p class="text-gray-400 text-lg leading-relaxed">
+        Stop deploying AI that fails in production. Connect intelligent automation directly to your business workflows with enterprise-grade security and scale.
+      </p>
+
+      <div class="flex gap-4 pt-4">
+        <button class="bg-purple-600 hover:bg-purple-700 px-8 py-4 rounded-lg font-semibold transition transform hover:scale-105">
+          Book Strategy Session
+        </button>
+        <button class="border border-purple-400/50 hover:bg-purple-400/10 px-8 py-4 rounded-lg font-semibold transition">
+          Read AI Report
+        </button>
+      </div>
+    </div>
+
+    <!-- AI Dashboard Mock -->
+    <div class="glass p-8 rounded-xl">
+      <h2 class="text-sm text-gray-400 font-semibold mb-6">Live AI Dashboard</h2>
+      <div class="space-y-4">
+        <div class="bg-gradient-to-r from-green-500/10 to-transparent p-4 rounded-lg border border-green-500/20">
+          <div class="flex justify-between items-center">
+            <span class="text-gray-300">Data Processing</span>
+            <span class="text-green-400 text-sm">98%</span>
+          </div>
+          <div class="bg-black/50 h-1 rounded-full mt-2">
+            <div class="bg-green-500 h-1 rounded-full progress-bar"></div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-r from-blue-500/10 to-transparent p-4 rounded-lg border border-blue-500/20">
+          <div class="flex justify-between items-center">
+            <span class="text-gray-300">Model Inference</span>
+            <span class="text-blue-400 text-sm">Active</span>
+          </div>
+          <div class="text-xs text-gray-400 mt-2">Response: &lt;150ms</div>
+        </div>
+        <div class="bg-gradient-to-r from-purple-500/10 to-transparent p-4 rounded-lg border border-purple-500/20">
+          <div class="flex justify-between items-center">
+            <span class="text-gray-300">Output Verification</span>
+            <span class="text-purple-400 text-sm">✓ Verified</span>
+          </div>
+        </div>
+        <div class="text-xs text-gray-500 mt-4">Last update: 2s ago</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM SECTION -->
+  <div class="section border-t border-white/10">
+    <h2 class="text-4xl font-bold mb-12 text-center">Why Enterprise AI Fails</h2>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass p-8 rounded-xl card-hover">
+        <div class="text-3xl mb-4">⚠️</div>
+        <h3 class="text-xl font-bold mb-3">AI Fails in Scaling</h3>
+        <p class="text-gray-400">Models work in sandbox environments but collapse under real enterprise load and complexity.</p>
+      </div>
+      
+      <div class="glass p-8 rounded-xl card-hover">
+        <div class="text-3xl mb-4">🔌</div>
+        <h3 class="text-xl font-bold mb-3">Workflows Broken</h3>
+        <p class="text-gray-400">AI sits isolated. Your teams still use spreadsheets and legacy systems instead of intelligent automation.</p>
+      </div>
+      
+      <div class="glass p-8 rounded-xl card-hover">
+        <div class="text-3xl mb-4">🌐</div>
+        <h3 class="text-xl font-bold mb-3">Fragmented Systems</h3>
+        <p class="text-gray-400">Data lives in silos. No unified view. AI models can't see the full business context they need.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS SECTION -->
+  <div class="section border-t border-white/10">
+    <h2 class="text-4xl font-bold mb-12 text-center">How Ajaia Works</h2>
+    
+    <div class="grid md:grid-cols-3 gap-8 relative">
+      <div class="hidden md:block absolute top-1/3 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/30 to-transparent"></div>
+
+      <div class="glass p-8 rounded-xl relative z-10">
+        <div class="bg-purple-600 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold mb-4">1</div>
+        <h3 class="text-xl font-bold mb-3">Diagnose</h3>
+        <p class="text-gray-400">We audit your workflows, identify AI bottlenecks, and map execution gaps in your current systems.</p>
+      </div>
+      
+      <div class="glass p-8 rounded-xl relative z-10">
+        <div class="bg-purple-600 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold mb-4">2</div>
+        <h3 class="text-xl font-bold mb-3">Deploy</h3>
+        <p class="text-gray-400">Integrate AI agents directly into your workflows with secure, enterprise-grade infrastructure from day one.</p>
+      </div>
+      
+      <div class="glass p-8 rounded-xl relative z-10">
+        <div class="bg-purple-600 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold mb-4">3</div>
+        <h3 class="text-xl font-bold mb-3">Optimize</h3>
+        <p class="text-gray-400">Monitor, measure, and continuously improve AI performance with real business metrics that matter.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST SECTION -->
+  <div class="section border-t border-white/10">
+    <div class="text-center mb-12">
+      <p class="text-gray-400 text-sm tracking-widest uppercase mb-4">Trusted by enterprise teams</p>
+      <h2 class="text-3xl font-bold">Enterprise-Grade Performance</h2>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass p-8 rounded-xl text-center card-hover">
+        <h3 class="text-5xl font-bold text-purple-400 mb-2">99.9%</h3>
+        <p class="text-gray-400">Uptime SLA</p>
+        <p class="text-xs text-gray-500 mt-2">Production-ready infrastructure</p>
+      </div>
+
+      <div class="glass p-8 rounded-xl text-center card-hover">
+        <h3 class="text-5xl font-bold text-blue-400 mb-2">&lt;150ms</h3>
+        <p class="text-gray-400">Response Time</p>
+        <p class="text-xs text-gray-500 mt-2">Sub-second AI execution</p>
+      </div>
+
+      <div class="glass p-8 rounded-xl text-center card-hover">
+        <h3 class="text-5xl font-bold text-green-400 mb-2">500+</h3>
+        <p class="text-gray-400">Enterprise Teams</p>
+        <p class="text-xs text-gray-500 mt-2">Running Ajaia in production</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA SECTION -->
+  <div class="section border-t border-white/10">
+    <div class="glass p-12 rounded-xl text-center">
+      <h2 class="text-4xl font-bold mb-6">
+        AI Strategy is not enough.<br>
+        <span class="text-purple-400">Execution matters.</span>
+      </h2>
+      
+      <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+        Start your AI transformation with a strategy session where we map your business execution potential.
+      </p>
+
+      <button class="bg-purple-600 hover:bg-purple-700 px-8 py-4 rounded-lg font-semibold transition transform hover:scale-105">
+        Book Strategy Session Today
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="border-t border-white/10 mt-20">
+    <div class="section text-center py-10">
+      <p class="text-gray-500 mb-4">Ajaia AI • Enterprise Execution Platform</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== TAB 2: HEALTHCARE UI ===== -->
+<div id="healthcare" class="tab-section">
+
+  <!-- HEADER -->
+  <div class="border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <h1 class="text-4xl font-bold mb-2">Ajaia Healthcare AI</h1>
+      <p class="text-gray-400 text-lg">Real-time Medical Translation Flow</p>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="section">
+    <div class="mb-12">
+      <h2 class="text-3xl font-bold mb-4">5-Screen Healthcare Translation UI</h2>
+      <p class="text-gray-400">Complete user journey for secure, HIPAA-compliant medical AI translation</p>
+    </div>
+
+    <!-- SCREEN 1: LOGIN -->
+    <div class="mb-16">
+      <h3 class="text-2xl font-bold mb-6">Screen 1: Secure Hospital Login</h3>
+      <div class="device-frame">
+        <div class="screen">
+          <div class="flex-1">
+            <div class="text-center py-8">
+              <div class="w-12 h-12 bg-blue-500 rounded-full mx-auto mb-4"></div>
+              <h2 class="text-2xl font-bold mb-2">Ajaia Medical</h2>
+              <p class="text-gray-500 text-sm">Secure Healthcare AI</p>
+            </div>
+
+            <div class="space-y-4 mt-8">
+              <div>
+                <label class="block text-sm font-semibold blue-accent mb-2">Hospital/Clinic ID</label>
+                <input type="text" placeholder="Enter your hospital code" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-blue-500 outline-none">
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold blue-accent mb-2">Doctor License #</label>
+                <input type="password" placeholder="••••••••" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-blue-500 outline-none">
+              </div>
+
+              <div class="flex items-center">
+                <input type="checkbox" id="hipaa-accept" class="mr-2">
+                <label for="hipaa-accept" class="text-sm text-gray-600">I accept terms & HIPAA compliance</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition">
+              Secure Login
+            </button>
+            <p class="text-center text-xs text-gray-500 mt-4">All data encrypted. HIPAA Level 3 Compliant</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: SESSION START -->
+    <div class="mb-16">
+      <h3 class="text-2xl font-bold mb-6">Screen 2: Session Initialization</h3>
+      <div class="device-frame">
+        <div class="screen">
+          <div class="mb-6">
+            <h2 class="text-xl font-bold">Start New Session</h2>
+            <p class="text-gray-600 text-sm">Doctor-Patient Interaction</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold blue-accent mb-3">Select Language</label>
+              <div class="space-y-2">
+                <button class="w-full border-2 border-blue-500 bg-blue-50 text-left px-4 py-3 rounded-lg font-semibold blue-accent">
+                  ✓ English
+                </button>
+                <button class="w-full border border-gray-300 text-left px-4 py-3 rounded-lg font-semibold text-gray-700 hover:bg-gray-50">
+                  Spanish (Español)
+                </button>
+                <button class="w-full border border-gray-300 text-left px-4 py-3 rounded-lg font-semibold text-gray-700 hover:bg-gray-50">
+                  Hindi (हिंदी)
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold blue-accent mb-2">Microphone Setup</label>
+              <div class="border border-gray-300 rounded-lg p-4 text-center">
+                <div class="text-2xl mb-2">🎤</div>
+                <p class="text-sm font-semibold mb-2">Microphone Ready</p>
+                <p class="text-xs text-gray-600">Tap to test audio levels</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="w-full mt-8 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition">
+            Begin Translation Session
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: MAIN LIVE TRANSLATION -->
+    <div class="mb-16">
+      <h3 class="text-2xl font-bold mb-6">Screen 3: Live Translation (MAIN SCREEN)</h3>
+      <div class="device-frame">
+        <div class="screen">
+          <div class="mb-4 flex justify-between items-center">
+            <h2 class="font-bold">Active Session</h2>
+            <span class="text-xs text-red-500 font-bold">● LIVE</span>
+          </div>
+
+          <div class="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <p class="text-xs text-gray-600 mb-2 font-semibold blue-accent">DOCTOR SPEAKING</p>
+            
+            <div class="flex items-center justify-center gap-1 my-4 h-12">
+              <div class="w-1 h-2 bg-blue-400 rounded-full"></div>
+              <div class="w-1 h-4 bg-blue-500 rounded-full"></div>
+              <div class="w-1 h-6 bg-blue-600 rounded-full"></div>
+              <div class="w-1 h-8 bg-blue-600 rounded-full"></div>
+              <div class="w-1 h-6 bg-blue-500 rounded-full"></div>
+              <div class="w-1 h-4 bg-blue-400 rounded-full"></div>
+              <div class="w-1 h-2 bg-blue-300 rounded-full"></div>
+            </div>
+
+            <p class="text-sm text-gray-800 italic mb-2">"The patient reports consistent pain in the left shoulder..."</p>
+            
+            <div class="flex justify-between text-xs">
+              <span class="green-accent font-semibold">✓ Detected</span>
+              <span class="text-gray-600">2.4s</span>
+            </div>
+          </div>
+
+          <div class="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
+            <p class="text-xs text-gray-600 mb-2 font-semibold green-accent">PATIENT TRANSLATION</p>
+            <p class="text-sm text-gray-800 mb-2">"रोगी बाएं कंधे में लगातार दर्द की रिपोर्ट करता है..."</p>
+            
+            <div class="flex justify-between items-center">
+              <div class="flex gap-2">
+                <span class="text-xs bg-blue-200 text-blue-800 px-2 py-1 rounded">Hindi</span>
+                <span class="text-xs bg-green-200 text-green-800 px-2 py-1 rounded">Auto-Detected</span>
+              </div>
+              <span class="text-xs text-gray-600">Confidence: 98%</span>
+            </div>
+          </div>
+
+          <div class="mb-4 p-3 bg-gray-50 rounded-lg">
+            <p class="text-xs font-semibold text-gray-700 mb-2">TRANSLATION CONFIDENCE</p>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+              <div class="bg-green-500 h-2 rounded-full progress-bar"></div>
+            </div>
+            <p class="text-xs text-gray-600 mt-1">98% • Medical terminology verified</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-6">
+            <button class="p-3 bg-red-100 text-red-700 rounded-lg font-semibold hover:bg-red-200 transition">Stop</button>
+            <button class="p-3 bg-gray-100 text-gray-700 rounded-lg font-semibold hover:bg-gray-200 transition">Pause</button>
+            <button class="p-3 bg-blue-100 text-blue-700 rounded-lg font-semibold hover:bg-blue-200 transition">Notes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: SUMMARY -->
+    <div class="mb-16">
+      <h3 class="text-2xl font-bold mb-6">Screen 4: Session Summary</h3>
+      <div class="device-frame">
+        <div class="screen">
+          <div class="text-center mb-6 pt-4">
+            <div class="text-4xl mb-2">✓</div>
+            <h2 class="text-xl font-bold">Session Complete</h2>
+            <p class="text-gray-600 text-sm">12m 34s • 3 exchanges</p>
+          </div>
+
+          <div class="space-y-4 mb-6">
+            <div class="card p-4">
+              <h3 class="font-semibold blue-accent mb-2">Doctor Language</h3>
+              <p class="text-gray-700">English (US)</p>
+            </div>
+
+            <div class="card p-4">
+              <h3 class="font-semibold blue-accent mb-2">Patient Language</h3>
+              <p class="text-gray-700">Hindi</p>
+            </div>
+
+            <div class="card p-4">
+              <h3 class="font-semibold blue-accent mb-2">Avg. Confidence</h3>
+              <p class="text-gray-700 flex items-center gap-2">97.5% <span class="text-green-500">●</span></p>
+            </div>
+          </div>
+
+          <div class="space-y-2 mb-6">
+            <button class="w-full border-2 border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">
+              📥 Export Transcript (PDF)
+            </button>
+            <button class="w-full border-2 border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">
+              🔗 Send to EMR
+            </button>
+          </div>
+
+          <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+            Start New Session
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: HISTORY -->
+    <div class="mb-16">
+      <h3 class="text-2xl font-bold mb-6">Screen 5: Session History</h3>
+      <div class="device-frame">
+        <div class="screen">
+          <h2 class="text-xl font-bold mb-4">Session History</h2>
+
+          <div class="space-y-3">
+            <div class="card p-4 border-l-4 border-green-500">
+              <div class="flex justify-between items-start mb-2">
+                <div>
+                  <p class="font-semibold text-gray-800">Appointment #1023</p>
+                  <p class="text-xs text-gray-600">Today • 10:30 AM</p>
+                </div>
+                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded font-semibold">✓ Complete</span>
+              </div>
+              <div class="flex gap-2">
+                <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">English → Hindi</span>
+                <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">12:34</span>
+              </div>
+            </div>
+
+            <div class="card p-4 border-l-4 border-green-500">
+              <div class="flex justify-between items-start mb-2">
+                <div>
+                  <p class="font-semibold text-gray-800">Appointment #1022</p>
+                  <p class="text-xs text-gray-600">Yesterday • 2:15 PM</p>
+                </div>
+                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded font-semibold">✓ Complete</span>
+              </div>
+              <div class="flex gap-2">
+                <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">English → Spanish</span>
+                <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">8:47</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="w-full mt-6 border border-gray-300 py-2 rounded-lg text-gray-700 font-semibold hover:bg-gray-50 transition">
+            View All Sessions
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="border-t border-white/10 mt-20">
+    <div class="section text-center py-10">
+      <p class="text-gray-500">Ajaia Healthcare AI • HIPAA Compliant • SOC 2 Type II Certified</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== TAB 3: LINKEDIN CAMPAIGN ===== -->
+<div id="linkedin" class="tab-section">
+
+  <!-- HEADER -->
+  <div class="bg-gradient-to-r from-purple-600 to-blue-600 py-12 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <h1 class="text-4xl font-bold mb-2">LinkedIn Campaign</h1>
+      <p class="text-purple-100 text-lg">Ajaia AI — AI Reality Report Launch</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <div class="max-w-7xl mx-auto px-6 py-12">
+
+    <!-- PART 1: LINKEDIN POST -->
+    <section class="mb-16 border-b border-white/10 pb-12">
+      <h2 class="text-3xl font-bold mb-8">Part 1: LinkedIn Post Copy</h2>
+      
+      <div class="glass p-8 rounded-xl">
+        <div class="mb-6">
+          <h3 class="text-lg font-bold mb-4">📋 Post Text</h3>
+          
+          <div class="bg-black/50 p-6 rounded-lg mb-4 border border-white/10">
+            <p class="text-gray-100 leading-relaxed whitespace-pre-wrap text-base">
+<strong>AI doesn't fix broken workflows. It exposes them.</strong>
+
+That's what I learned after analyzing 500+ enterprise AI deployments.
+
+Most companies deploy AI expecting magic. They get $2M in infrastructure costs instead.
+
+Here's the painful truth:
+• 73% of AI projects fail at scale
+• Workflows are the bottleneck, not the model
+• Throwing more compute doesn't solve broken processes
+
+We spent 18 months building Ajaia to solve this.
+
+The playbook is simple:
+1️⃣ Diagnose where execution is actually broken
+2️⃣ Deploy AI agents into those workflows 
+3️⃣ Optimize with real business metrics
+
+The result? Enterprise teams now ship AI that actually works.
+
+We just published our findings in the AI Reality Report.
+
+#AI #Enterprise #ExecutionMatters #OpAI
+            </p>
+          </div>
+
+          <button class="copy-button" onclick="copyToClipboard(event)">📋 Copy Post Text</button>
+        </div>
+
+        <hr class="my-6 border-white/20">
+
+        <div>
+          <h3 class="text-lg font-bold mb-4">💡 Post Strategy</h3>
+          <ul class="space-y-3 text-gray-300">
+            <li>✅ <strong>Hook:</strong> Contrarian angle "AI doesn't fix broken workflows"</li>
+            <li>✅ <strong>Data Point:</strong> Real number (73% failure rate) creates credibility</li>
+            <li>✅ <strong>Relatable Problem:</strong> $2M infrastructure costs resonates with CTOs/founders</li>
+            <li>✅ <strong>Solution:</strong> 3-step playbook is simple and memorable</li>
+            <li>✅ <strong>CTA:</strong> Report link drives conversions</li>
+            <li>✅ <strong>Hashtags:</strong> Mix of trending + branded</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2: GRAPHICS -->
+    <section class="mb-16 border-b border-white/10 pb-12">
+      <h2 class="text-3xl font-bold mb-8">Part 2: LinkedIn Graphics (1200x630px)</h2>
+
+      <div class="mb-8">
+        <h3 class="text-lg font-bold mb-4">📸 Primary Graphic Version</h3>
+        
+        <div class="graphic-preview">
+          <div class="graphic-content">
+            <div class="headline-main">
+              AI doesn't fix<br>broken workflows.<br>
+              <span class="headline-accent">It exposes them.</span>
+            </div>
+            
+            <div class="metric-box">
+              ← Swipe for the full story
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-gray-400 mt-4 text-sm">Recommended: Post as carousel with 3-4 slides</p>
+      </div>
+
+      <!-- ALTERNATIVE GRAPHICS -->
+      <div class="grid md:grid-cols-2 gap-8 mb-8">
+        <div>
+          <h3 class="text-lg font-bold mb-4">📊 Data Slide</h3>
+          <div class="graphic-preview graphic-preview-sm">
+            <div class="graphic-content">
+              <div class="stat-container">
+                <div class="stat-number">73%</div>
+                <div class="stat-label">of Enterprise AI<br>Projects Fail</div>
+              </div>
+              <div class="stat-subtitle">Workflow design is the bottleneck</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-bold mb-4">🎯 Solution Slide</h3>
+          <div class="graphic-preview graphic-preview-sm">
+            <div class="graphic-content">
+              <div class="solution-list">
+                <div class="solution-item">✓ Diagnose</div>
+                <div class="solution-item">✓ Deploy</div>
+                <div class="solution-item">✓ Optimize</div>
+              </div>
+              <div class="solution-footer">Enterprise AI that works</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTING STRATEGY -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold mb-8">Posting Strategy</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass p-8 rounded-xl">
+          <h3 class="text-lg font-bold mb-4">⏰ Posting Schedule</h3>
+          <ul class="space-y-3 text-gray-300">
+            <li><strong>Day:</strong> Tuesday or Wednesday</li>
+            <li><strong>Time:</strong> 8:00 AM or 12:00 PM (your timezone)</li>
+            <li><strong>Frequency:</strong> Promote 2-3x over 2 weeks</li>
+            <li><strong>Follow-up:</strong> Reply to every comment in first hour</li>
+          </ul>
+        </div>
+
+        <div class="glass p-8 rounded-xl">
+          <h3 class="text-lg font-bold mb-4">🎯 Target Audience</h3>
+          <ul class="space-y-3 text-gray-300">
+            <li><strong>CTOs/Engineering Leads</strong> — Direct pain point</li>
+            <li><strong>Founders</strong> — Budget + decision-making</li>
+            <li><strong>Operations Heads</strong> — Workflow impact</li>
+            <li><strong>AI/ML Community</strong> — Contrarian take</li>
+          </ul>
+        </div>
+
+        <div class="glass p-8 rounded-xl">
+          <h3 class="text-lg font-bold mb-4">💬 Engagement Tips</h3>
+          <ul class="space-y-3 text-gray-300">
+            <li>✅ Reply with specific insights</li>
+            <li>✅ Ask follow-up questions</li>
+            <li>✅ Link to AI Reality Report early</li>
+            <li>✅ Share relevant case studies</li>
+          </ul>
+        </div>
+
+        <div class="glass p-8 rounded-xl">
+          <h3 class="text-lg font-bold mb-4">📊 Success Metrics</h3>
+          <ul class="space-y-3 text-gray-300">
+            <li><strong>Target Engagement:</strong> 8-12%</li>
+            <li><strong>Target Reach:</strong> 15K-25K impressions</li>
+            <li><strong>Conversion Goal:</strong> 150+ downloads</li>
+            <li><strong>Track:</strong> Link clicks + website traffic</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="border-t border-white/10 mt-20">
+    <div class="section text-center py-10">
+      <p class="text-gray-500">Ajaia AI • Enterprise Execution Platform</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== GLOBAL FOOTER ===== -->
+<div class="border-t border-white/10 mt-20 text-center py-6 text-gray-600 text-sm">
+  <p>© 2026 Ajaia AI • Complete Platform Integration</p>
+</div>
+
+<script>
+function showTab(tabName) {
+  // Hide all tabs
+  const tabs = document.querySelectorAll('.tab-section');
+  tabs.forEach(tab => tab.classList.remove('active'));
+  
+  // Remove active from all buttons
+  const buttons = document.querySelectorAll('.tab-button');
+  buttons.forEach(btn => btn.classList.remove('active'));
+  
+  // Show selected tab
+  document.getElementById(tabName).classList.add('active');
+  
+  // Add active to clicked button
+  event.target.classList.add('active');
+}
+
+function copyToClipboard(event) {
+  const textBox = event.target.previousElementSibling.querySelector('p');
+  const text = textBox.textContent;
+  
+  navigator.clipboard.writeText(text).then(() => {
+    const originalText = event.target.textContent;
+    event.target.textContent = '✓ Copied!';
+    setTimeout(() => {
+      event.target.textContent = originalText;
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
